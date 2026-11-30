@@ -29,7 +29,10 @@ jobs:
       - name: Extract canonical source and build both targets
         run: |
           python scripts/unified-prepare.py
+          python scripts/unified-public-handover.py release-work/app
+          python scripts/unified-sha-reference.py release-work/app
           python scripts/unified-update-test-scope.py release-work/app
+          cp scripts/unified-native-handover.py release-work/app/tests/public-handover-retry.py
           cd release-work/app
           python tools/build.py linux ../samero-linux
           python tools/build.py windows ../SAMERO-1.0.0-rc1.exe
@@ -84,6 +87,11 @@ jobs:
       - name: Run actual native Windows smoke test
         shell: pwsh
         run: ./release-work/app/tests/windows-smoke.ps1 -Exe ./release-work/SAMERO-1.0.0-rc1.exe
+      - name: Native Windows HANDOVER retry and integrity regression
+        shell: pwsh
+        env:
+          PYTHONUTF8: 1
+        run: python ./release-work/app/tests/public-handover-retry.py ./release-work/SAMERO-1.0.0-rc1.exe --expect-recovery
       - name: Native HTTPS update staging and approval enforcement
         shell: pwsh
         run: ./release-work/app/tests/windows-update-smoke.ps1 -Exe ./release-work/update-native-test.exe -StageOnly
