@@ -1,8 +1,8 @@
 {
-  "bytes": 991232,
+  "bytes": 993280,
   "channel": "public",
   "schema": 1,
-  "sequence": 16,
-  "sha256": "a92f6ad1f3aab3c700f675606632993860af0f53e1dc6b257dd4466f70176826",
+  "sequence": 17,
+  "sha256": "8d934e52cd821acd13f01519de3e311d5cb021a39ee7654fe2457d42f304d3dd",
   "version": "1.0.0-rc1"
 }

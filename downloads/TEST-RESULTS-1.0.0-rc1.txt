@@ -1,5 +1,5 @@
 SAMERO 1.0.0-rc1 — first public release candidate
-EXE SHA-256: a92f6ad1f3aab3c700f675606632993860af0f53e1dc6b257dd4466f70176826
+EXE SHA-256: 8d934e52cd821acd13f01519de3e311d5cb021a39ee7654fe2457d42f304d3dd
 Windows 10/11 x64. Unsigned release candidate; not an official OpenAI product.
 Verified in this publishing workflow:
 - Linux and Windows x64 builds; PE and seven icon resource checks.
