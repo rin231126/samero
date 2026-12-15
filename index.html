@@ -2,109 +2,145 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SAMERO — Pixel Motion Studio</title>
-<meta name="theme-color" content="#030611">
-<meta name="description" content="Điều khiển từng lớp hào quang băng trong Aura Lab và chơi cùng chú chó cá mập của SAMERO. Trải nghiệm tương tác thử nghiệm trên trình duyệt.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SAMERO — Beyond the Tide</title>
+<meta name="description" content="Đánh thức một hạt sáng, tạo sinh vật biển từ tinh thể và mang dấu ấn của bạn về nhà cùng SAMERO. Trải nghiệm tương tác trên trình duyệt.">
+<meta name="theme-color" content="#031329">
 <link rel="canonical" href="https://rin231126.github.io/samero/">
 <link rel="icon" href="./assets/brand-1.0-normal.png">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="./tide/anton.woff2">
-<link rel="preload" as="image" href="./tide/surf.webp">
-<meta property="og:image" content="https://rin231126.github.io/samero/tide/surf.webp">
-<link rel="stylesheet" href="./tide/site.css">
-<script type="module" src="./tide/main.js"></script>
+<link rel="preload" as="image" href="./beyond/descent.webp">
+<link rel="preload" href="./beyond/inscription.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:image" content="https://rin231126.github.io/samero/beyond/descent.webp">
+<link rel="stylesheet" href="./beyond/tide.css">
+<script type="module" src="./beyond/world.js"></script>
 </head>
 <body>
-<a class="skip" href="#lab">Đến bản demo</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true"><defs>
+ <symbol id="crest" viewBox="0 0 60 52">
+  <path fill="currentColor" d="M30 47Q25 30 10 26Q5 24 1 10Q16 9 26 19L30 25L34 19Q44 9 59 10Q55 24 50 26Q35 30 30 47M30 32Q21 17 8 14Q17 18 30 32M30 32Q43 18 52 14Q39 17 30 32" fill-rule="evenodd"/>
+  <path fill="#9deaff" d="M30 0Q31 10 39 11Q31 12 30 22Q29 12 21 11Q29 10 30 0M5 31Q23 34 29 51Q18 37 5 31M55 31Q42 37 31 51Q37 34 55 31"/>
+ </symbol>
+ <symbol id="east" viewBox="0 0 36 16"><path d="M0 8h34M24 1q4 6 11 7-7 1-11 7" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+ <symbol id="star" viewBox="0 0 32 36"><path d="M16 0Q17 17 32 18Q17 19 16 36Q15 19 0 18Q15 17 16 0" fill="currentColor"/></symbol>
+</defs></svg>
+<a href="#genesis" class="skip">Đến xưởng sáng tạo</a>
 <header>
- <a class="brand" href="#home"><img src="./assets/brand-1.0-normal.png" width="44" height="44" alt="">SAMERO</a>
- <nav aria-label="Điều hướng">
-  <a href="#home" aria-current="location">Tổng quan</a><a href="#lab">Aura Lab</a><a href="#room">Pixel Room</a>
+ <a href="#home" class="brand" aria-label="SAMERO · Trang chủ"><svg><use href="#crest"/></svg>SAMERO</a>
+ <nav aria-label="Hải trình">
+  <a href="#home" aria-current="location">Khởi nguồn</a>
+  <a href="#genesis">Kiến tạo</a>
+  <a href="#forge">Xưởng rèn</a>
+  <a href="#room">Nhà Samero</a>
+  <a href="#ascent">Thăng hoa</a>
  </nav>
- <div class="actions">
-  <button id="sound" aria-pressed="false" title="Bật âm thanh" aria-label="Bật âm thanh"><i class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></i><span>OFF</span></button>
-  <a class="repo" href="https://github.com/rin231126/samero" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" width="20"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.9 2.7 1.4 3.4 1.1.1-.7.4-1.2.8-1.5-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.2-1.5 3.2-1.2 3.2-1.2.7 1.6.3 2.8.2 3.1.7.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.1c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></svg>GitHub <i data-icon="upRight"></i></a>
-  <button id="menu" aria-label="Danh mục" aria-expanded="false" data-icon="menu"></button>
+ <div class="tools">
+  <button id="sound" aria-label="Bật âm thanh" aria-pressed="false"><i class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></i><span>OFF</span></button>
+  <button id="motion" title="Tạm dừng chuyển động" aria-label="Tạm dừng chuyển động" data-icon="pause"></button>
+  <button id="menu" data-icon="menu" aria-expanded="false" aria-label="Mục lục"></button>
  </div>
 </header>
 <main>
-<section id="home">
- <div class="ocean"><img src="./tide/surf.webp" width="1672" height="941" fetchpriority="high" alt="Chó Shiba mặc áo cá mập, lướt sóng và gõ máy tính giữa trời sao."><canvas id="surf" aria-hidden="true"></canvas></div>
- <div class="heroText">
-  <div class="kicker"><b class="slashes" aria-hidden="true"></b>Pixel Development Studio</div>
-  <h1><span>YOUR IDEAS.</span><span>BUILT ALIVE.</span></h1>
-  <p>Biến ý tưởng thành hiệu ứng băng sống động.<br>Tự tay điều khiển từng lớp chuyển động.</p>
-  <div class="links"><a class="cta" href="#lab" id="launch"><i data-icon="play"></i> Chạy demo</a><a class="meet" href="#room">Gặp SAMERO <i data-icon="downRight"></i></a></div>
+<section id="home" aria-labelledby="hero">
+ <div class="deep">
+  <img src="./beyond/descent.webp" alt="Samero đứng trước thành phố chìm dưới biển, nhìn lên cá voi mang chòm sao." width="1672" height="941" fetchpriority="high">
+  <canvas id="water" aria-hidden="true"></canvas>
+  <button id="seed" aria-label="Đánh thức hạt sáng"><span></span><small>Chạm để đánh thức</small></button>
  </div>
- <div class="heroFoot"><a href="#lab"><i data-icon="down"></i> Cuộn để khám phá</a>
- <div><button id="lens" aria-pressed="false" aria-label="Soi pixel"><i data-icon="lens"></i> Soi pixel</button><button id="motion" aria-label="Dừng chuyển động" data-icon="pause"></button></div></div>
+ <div class="opening">
+  <div class="legend"><span class="thread"></span>Hải trình của Samero</div>
+  <h1 id="hero" aria-label="Beyond the Tide">
+   <span>BEY<span class="orbit">O<svg viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="77" ry="22" transform="rotate(-32 50 50)"/><path d="M109 1l1 10 10 1-10 1-1 10-1-10-10-1 10-1Z"/></svg></span>ND</span>
+   <span class="tide">THE TIDE</span>
+  </h1>
+  <p id="invitation">Đánh thức một hạt sáng giữa lòng đại dương.<br>Nuôi nó thành sinh vật mang dấu ấn của bạn.</p>
+  <a href="#genesis" class="primary" id="begin"><span>Bắt đầu hành trình</span><svg><use href="#east"/></svg></a>
+ </div>
+ <div class="shore">
+  <a href="#genesis" class="scroll"><i data-icon="down"></i>Cuộn để khám phá</a>
+  <div class="location"><b>01</b><span></span>DESCENT</div>
+ </div>
 </section>
-<section id="lab" class="part">
- <div class="partHead"><h2><span>01</span>AURA LAB</h2><p>Mô phỏng quy trình phát triển trên trình duyệt</p></div>
- <div id="studio">
-  <div class="bar">
-   <strong><i data-icon="cube"></i> Frost Aura <span>/ VFX</span></strong>
-   <div class="mode" role="group" aria-label="Chế độ hiển thị">
-    <button id="beauty" aria-pressed="true"><i data-icon="spark"></i> Render</button>
-    <button id="tech" aria-pressed="false"><i data-icon="box"></i> Kỹ thuật</button>
-   </div>
-   <button id="tune" aria-expanded="false" aria-controls="adjust" aria-label="Tùy chỉnh hiệu ứng" title="Tùy chỉnh hiệu ứng" data-icon="sliders"></button>
-   <button id="expand" aria-pressed="false" aria-label="Mở rộng" title="Mở rộng" data-icon="expand"></button>
-  </div>
-  <div class="work">
-   <aside>
-    <div class="logHead"><i data-icon="chat"></i> Hội thoại <small>MÔ PHỎNG</small></div>
-    <div id="thread" tabindex="0" role="region" aria-label="Hội thoại minh họa"><div id="messages"></div></div>
-    <div id="status"><i class="dot"></i><span></span></div>
-   </aside>
-   <div id="viewport">
-    <canvas id="ice" tabindex="0" aria-label="Cảnh hào quang băng. Kéo ngang hoặc dùng phím mũi tên trái và phải để xoay. Phím cách để phát hoặc dừng."></canvas>
-    <div class="hud"><span id="shot"></span><span id="angle"></span></div>
-    <div class="hint"><i data-icon="orbit"></i>Kéo để xoay</div>
-    <button id="resetCam" aria-label="Đặt lại góc nhìn" title="Đặt lại góc nhìn" data-icon="focus"></button>
-    <div id="adjust" hidden>
-     <div><strong>Tùy chỉnh</strong><button data-icon="close" id="close" aria-label="Đóng"></button></div>
-     <label>Sắc độ <output></output><input id="hue" type="range" min="-75" max="100" value="0" data-unit="°"></label>
-     <label>Ánh sáng <output></output><input id="power" type="range" min="20" max="160" value="100" data-unit="%"></label>
-     <label>Bán kính <output></output><input id="size" type="range" min="65" max="120" value="100" data-unit="%"></label>
-     <label><input type="checkbox" id="grid"> Lưới nền</label>
-     <label><input type="checkbox" id="particles" checked> Hạt năng lượng</label>
-     <label><input type="checkbox" id="jewels" checked> Tinh thể</label>
-     <button id="defaults">Đặt lại thông số</button>
+<section id="genesis" aria-label="Kiến tạo và xưởng rèn">
+ <div id="forge"></div>
+ <div class="lab">
+  <div class="arthead">
+    <div><div class="legend" id="act">02 &nbsp; / &nbsp; GENESIS</div><h2 id="actTitle">Genesis Chamber</h2></div>
+    <div class="tools">
+     <button id="inspect" aria-pressed="false" title="Lưới kỹ thuật"><i data-icon="box"></i><span>Kỹ thuật</span></button>
+     <button id="source" aria-expanded="false" aria-label="Xem cấu hình thực" title="Xem cấu hình thực" data-icon="code"></button>
+     <button id="expand" aria-label="Ẩn điều khiển" title="Ẩn điều khiển" aria-pressed="false" data-icon="expand"></button>
     </div>
+  </div>
+  <div class="theater">
+   <canvas id="stage" tabindex="0" aria-label="Tideprint. Kéo ngang hoặc dùng phím mũi tên để xoay. Phím cách để phát hoặc dừng."></canvas>
+   <div class="turn"><i data-icon="orbit"></i> Kéo để xoay <button id="zero" data-icon="focus" aria-label="Đặt lại góc" title="Đặt lại góc"></button></div>
+   <div class="edit" id="editor">
+    <fieldset><legend>Hình thái</legend><div id="forms"></div></fieldset>
+    <fieldset><legend>Sắc nước</legend><div id="colors"></div></fieldset>
+    <fieldset><legend>Nhịp cánh</legend><div id="beats"></div></fieldset>
+    <label class="scale">Bán kính <output id="radiusText">100%</output><input type="range" id="radius" min="70" max="120" value="100"></label>
    </div>
+   <aside id="data" hidden>
+    <div><strong>Tideprint</strong><button id="close" data-icon="close" aria-label="Đóng cấu hình"></button></div>
+    <pre id="code"></pre>
+    <div id="filters">
+     <label><input type="checkbox" id="trails" checked> Dải sáng</label>
+     <label><input type="checkbox" id="satellites" checked> Tinh thể</label>
+    </div>
+    <button class="line" id="copy">Sao chép JSON</button>
+   </aside>
+   <div id="caption"><canvas id="guide" width="132" height="132" aria-hidden="true"></canvas><div><b>SAMERO</b><span id="cue"></span></div></div>
   </div>
-  <div class="transport">
-   <button id="restart" data-icon="restart" aria-label="Phát lại từ đầu" title="Phát lại từ đầu"></button>
-   <button id="prev" data-icon="prev" aria-label="Lùi 3 giây" title="Lùi 3 giây"></button>
-   <button id="play" data-icon="play" aria-label="Phát"></button>
-   <button id="next" data-icon="next" aria-label="Tiến 3 giây" title="Tiến 3 giây"></button>
-   <div class="time"><span id="clock">00:00</span> / 00:48</div>
-   <input id="seek" type="range" aria-label="Dòng thời gian" min="0" max="48" step="0.01" value="0">
-   <label class="rate"><select id="rate" aria-label="Tốc độ phát"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><i data-icon="chevron"></i></label>
+  <div class="switches"><button id="gen" aria-pressed="true">Kiến tạo</button><button id="edit" aria-pressed="false"><i data-icon="sliders"></i>Xưởng rèn</button></div>
+  <div id="score">
+    <div class="transport">
+      <button id="again" data-icon="restart" title="Phát từ đầu" aria-label="Phát từ đầu"></button>
+      <button id="back" data-icon="prev" title="Lùi 3 giây" aria-label="Lùi 3 giây"></button>
+      <button id="play" data-icon="play" aria-label="Phát"></button>
+      <button id="forward" data-icon="next" title="Tiến 3 giây" aria-label="Tiến 3 giây"></button>
+      <span id="time">00:00</span>
+      <input type="range" id="seek" min="0" max="40" step="0.01" value="0" aria-label="Dòng thời gian">
+      <span>00:40</span>
+      <select id="speed" aria-label="Tốc độ phát"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+    </div>
+    <div id="steps" role="group" aria-label="Các giai đoạn"></div>
   </div>
-  <div id="chapters" role="group" aria-label="Chọn chương"></div>
+  <div class="edge"><span>Mô phỏng tương tác trong trình duyệt</span><a href="#room">Đến nhà Samero <svg><use href="#east"/></svg></a></div>
  </div>
 </section>
-<section id="room" class="part">
- <div class="partHead"><h2><span>02</span>PIXEL ROOM</h2><p>Chọn một động tác hoặc chạm vào SAMERO</p></div>
- <div class="den">
+<section id="room" aria-labelledby="nestTitle">
+ <div class="arthead">
+  <div><div class="legend">04 — 05 &nbsp; / &nbsp; SANCTUARY</div><h2 id="nestTitle">Samero’s Hideaway</h2></div>
+  <div class="tools"><button id="lamp" aria-pressed="true" title="Đèn phòng" aria-label="Đèn phòng" data-icon="sun"></button><button id="rest" data-icon="pause" title="Tạm dừng phòng" aria-label="Tạm dừng phòng"></button></div>
+ </div>
+ <div id="cabin">
   <div id="interior">
-   <img loading="lazy" src="./tide/room.webp" width="1902" height="827" alt="Góc làm việc ban đêm nhìn ra biển và ngọn hải đăng">
-   <canvas id="pup" width="690" height="300"></canvas>
-   <button id="pat" aria-label="Xoa đầu SAMERO"></button>
+   <img id="wall" loading="lazy" src="./beyond/refuge.webp" alt="Phòng quan sát dưới biển với ổ ngủ, cửa sổ tròn và đèn vàng.">
+   <canvas id="living" width="1520" height="660"></canvas>
+   <button id="stroke" aria-label="Xoa đầu Samero" title="Xoa đầu Samero"></button>
+   <button class="pin" id="bed" title="Đi ngủ" aria-label="Đi ngủ"></button>
+   <button class="pin" id="desk" title="Gõ phím" aria-label="Gõ phím"></button>
+   <button class="pin" id="specimen" title="Khám phá Tideprint" aria-label="Khám phá Tideprint"></button>
   </div>
-  <button id="roomPlay" data-icon="pause" aria-label="Dừng hoạt ảnh"></button>
  </div>
- <div id="poses" role="group" aria-label="Động tác của SAMERO"></div>
+ <div id="poses" role="group" aria-label="Hoạt động của Samero"></div>
+ <div class="edge"><span id="reaction" aria-live="polite">Chạm vào Samero hoặc chọn đồ vật trong phòng.</span><a href="#ascent">Lên mặt nước <svg><use href="#east"/></svg></a></div>
 </section>
-<section id="end">
- <canvas id="sea" aria-hidden="true"></canvas>
- <div><div class="kicker"><b class="slashes"></b>SAMERO &nbsp; / &nbsp; Pixel Studio</div>
- <h2>BUILD YOUR WORLD.<br><em>WITH SAMERO.</em></h2>
- <a class="cta" href="#lab"><i data-icon="restart"></i>Thử lại demo</a></div>
+<section id="ascent" aria-labelledby="last">
+ <img src="./beyond/ascent.webp" alt="" id="sky" loading="lazy">
+ <canvas id="flight" aria-label="Tideprint hoàn chỉnh"></canvas>
+ <div id="release">
+  <div class="legend">06 &nbsp; / &nbsp; ASCENSION</div>
+  <h2 id="last">Your tide rises.</h2>
+  <p id="signature"></p>
+  <div class="actions"><button class="primary" id="png">Tải ảnh <i data-icon="down"></i></button>
+  <button id="save" class="line">Lưu dấu</button><button id="restore" class="line">Khôi phục</button></div>
+  <small id="notice" role="status">Dấu ấn được lưu trong trình duyệt này.</small>
+ </div>
+ <footer><a href="#home" class="brand"><svg><use href="#crest"/></svg>SAMERO</a>
+ <button id="replay"><i data-icon="restart"></i> Xem lại</button><button id="reset">Đặt lại</button><a href="#home" aria-label="Về đầu trang" data-icon="up"></a></footer>
 </section>
 </main>
-<footer><a class="brand" href="#home"><img alt="" src="./assets/brand-1.0-normal.png" width="36" height="36">SAMERO</a><span>Trang web thử nghiệm</span><a href="#home">Về đầu trang <i data-icon="up"></i></a></footer>
+<canvas id="carrier" aria-hidden="true" width="200" height="200"></canvas>
 </body>
 </html>
